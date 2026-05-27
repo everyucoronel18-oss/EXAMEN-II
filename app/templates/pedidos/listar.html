@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Pedidos{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold mb-0"><i class="bi bi-cart-check me-2 text-primary"></i>Gestión de Pedidos</h4>
+  <a href="{{ url_for('bp_pedidos.crear') }}" class="btn btn-primary">
+    <i class="bi bi-plus-circle me-1"></i> Nuevo Pedido
+  </a>
+</div>
+<div class="card">
+  <div class="card-header"><i class="bi bi-table me-2"></i>Listado de Pedidos</div>
+  <div class="card-body p-0">
+    <table class="table table-hover mb-0">
+      <thead>
+        <tr>
+          <th class="ps-4">#</th>
+          <th>Fecha</th>
+          <th>Cliente</th>
+          <th>Producto</th>
+          <th>Monto (Bs.)</th>
+          <th class="text-center">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ped in pedidos %}
+        <tr>
+          <td class="ps-4 text-muted">{{ ped.id }}</td>
+          <td>{{ ped.fecha.strftime('%d/%m/%Y %H:%M') }}</td>
+          <td><i class="bi bi-person me-1 text-muted"></i>{{ ped.cliente.nombre }}</td>
+          <td>{{ ped.producto.nombre }}</td>
+          <td><span class="fw-bold text-success">{{ "%.2f"|format(ped.monto) }}</span></td>
+          <td class="text-center">
+            <form action="{{ url_for('bp_pedidos.eliminar', id=ped.id) }}" method="POST" class="d-inline"
+                  onsubmit="return confirm('¿Eliminar este pedido?')">
+              <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center text-muted py-4">No hay pedidos registrados.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

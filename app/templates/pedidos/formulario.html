@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}Nuevo Pedido{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header"><i class="bi bi-cart-plus me-2"></i>Nuevo Pedido</div>
+      <div class="card-body p-4">
+        <form method="POST">
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Cliente</label>
+            <select name="cliente_id" class="form-select" required>
+              <option value="">-- Selecciona cliente --</option>
+              {% for c in clientes %}
+              <option value="{{ c.id }}">{{ c.nombre }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Producto</label>
+            <select name="producto_id" class="form-select" required id="sel-producto">
+              <option value="">-- Selecciona producto --</option>
+              {% for p in productos %}
+              <option value="{{ p.id }}" data-precio="{{ p.precio }}" data-stock="{{ p.stock }}">
+                {{ p.nombre }} — Bs. {{ "%.2f"|format(p.precio) }} (stock: {{ p.stock }})
+              </option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-4">
+            <label class="form-label fw-semibold">Cantidad</label>
+            <input type="number" name="cantidad" id="inp-cantidad" class="form-control" min="1" value="1" required>
+            <div class="form-text" id="info-monto">Selecciona un producto para ver el monto.</div>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary flex-grow-1">
+              <i class="bi bi-check-circle me-1"></i>Registrar Pedido
+            </button>
+            <a href="{{ url_for('bp_pedidos.listar') }}" class="btn btn-outline-secondary">Cancelar</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  const sel = document.getElementById('sel-producto');
+  const inp = document.getElementById('inp-cantidad');
+  const info = document.getElementById('info-monto');
+  function actualizar() {
+    const opt = sel.options[sel.selectedIndex];
+    if (!opt.value) { info.textContent = 'Selecciona un producto.'; return; }
+    const precio = parseFloat(opt.dataset.precio);
+    const stock  = parseInt(opt.dataset.stock);
+    inp.max = stock;
+    const cant = parseInt(inp.value) || 1;
+    info.innerHTML = `<strong>Monto estimado: Bs. ${(precio * cant).toFixed(2)}</strong> | Stock disponible: ${stock}`;
+  }
+  sel.addEventListener('change', actualizar);
+  inp.addEventListener('input', actualizar);
+</script>
+{% endblock %}

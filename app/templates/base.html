@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechBol - {% block title %}Sistema de Inventario{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root { --primary: #1a3c5e; --accent: #e8a020; }
+    body { background: #f4f6f9; font-family: 'Segoe UI', sans-serif; }
+    .navbar { background: var(--primary) !important; }
+    .navbar-brand { color: var(--accent) !important; font-weight: 700; font-size: 1.4rem; }
+    .nav-link { color: #cdd8e3 !important; }
+    .nav-link:hover, .nav-link.active { color: var(--accent) !important; }
+    .sidebar { background: white; min-height: calc(100vh - 56px); border-right: 1px solid #dee2e6; padding-top: 1.5rem; }
+    .sidebar .nav-link { color: #495057; border-radius: 8px; margin-bottom: 4px; padding: .6rem 1rem; }
+    .sidebar .nav-link:hover { background: #eef2f7; color: var(--primary); }
+    .sidebar .nav-link.active { background: var(--primary); color: white !important; }
+    .card { border: none; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+    .card-header { background: var(--primary); color: white; border-radius: 12px 12px 0 0 !important; padding: 1rem 1.5rem; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); }
+    .btn-primary:hover { background: #142d47; }
+    .badge-stock { background: #d1f0da; color: #1a7a35; }
+    .table th { background: #eef2f7; font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; }
+  </style>
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand" href="/"><i class="bi bi-boxes me-2"></i>TechBol</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="/productos"><i class="bi bi-box-seam me-1"></i>Productos</a></li>
+        <li class="nav-item"><a class="nav-link" href="/clientes"><i class="bi bi-people me-1"></i>Clientes</a></li>
+        <li class="nav-item"><a class="nav-link" href="/pedidos"><i class="bi bi-cart-check me-1"></i>Pedidos</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid">
+  <div class="row">
+    <!-- SIDEBAR -->
+    <div class="col-md-2 sidebar d-none d-md-block px-3">
+      <p class="text-muted small fw-bold px-2 mb-2">MÓDULOS</p>
+      <ul class="nav flex-column">
+        <li class="nav-item">
+          <a class="nav-link {% if request.path.startswith('/productos') %}active{% endif %}" href="/productos">
+            <i class="bi bi-box-seam me-2"></i>Productos
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.path.startswith('/clientes') %}active{% endif %}" href="/clientes">
+            <i class="bi bi-people me-2"></i>Clientes
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.path.startswith('/pedidos') %}active{% endif %}" href="/pedidos">
+            <i class="bi bi-cart-check me-2"></i>Pedidos
+          </a>
+        </li>
+      </ul>
+    </div>
+    <!-- CONTENIDO -->
+    <div class="col-md-10 py-4 px-4">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for cat, msg in messages %}
+          <div class="alert alert-{{ cat }} alert-dismissible fade show" role="alert">
+            {{ msg }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        {% endfor %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
